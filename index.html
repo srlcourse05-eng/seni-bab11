@@ -18,7 +18,7 @@ const $=s=>document.querySelector(s),S=(n,c='i')=>`<svg class="${c}" viewBox="${
 let D;try{D=JSON.parse(localStorage.bab11)}catch(e){}D=D||{n:'',read:{},score:{},ans:{}};
 const save=()=>{try{localStorage.bab11=JSON.stringify(D)}catch(e){}},C=h=>`<section class="c">${h}</section>`,mix=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
 function show(h){$('#m').innerHTML=h;$('#nav').innerHTML=D.n?'<button onclick="home()">Beranda</button><button onclick="keluar()" style="background:#b4432f">Keluar</button>':'';scrollTo(0,0)}
-function login(){show(C(`${S('anak')}<h1>MEMBUAT KARYA SENI DARI BAHAN LIMBAH RUMAH TANGGA</h1><p>Buku Digital Seni Rupa Kelas 5 SD · S.R.L Course</p><input id="u" placeholder="Nama pengguna" maxlength="30"><button onclick="masuk()">MULAI BELAJAR</button>`))}
+function login(){show(C(`${S('anak')}<h2 style="margin-bottom:0">BAB 11</h2><h1 style="margin-top:0">MEMBUAT KARYA SENI DARI BAHAN LIMBAH RUMAH TANGGA</h1><p>Buku Digital Seni Rupa Kelas 5 SD · S.R.L Course</p><input id="u" placeholder="Nama pengguna" maxlength="30"><button onclick="masuk()">MULAI BELAJAR</button>`))}
 function masuk(){const v=$('#u').value.trim().replace(/[<>&"]/g,'');if(!v)return $('#u').focus();if(D.last&&D.last!==v){D.read={};D.score={};D.ans={}}D.n=D.last=v;save();home()}
 function keluar(){D.last=D.n;D.n='';save();login()}
 const prog=()=>[0,1,2].reduce((s,i)=>s+(D.read[i]?1:0)+(D.score[i]!=null?1:0),0)+(D.score[3]!=null?1:0);
@@ -127,5 +127,6 @@ kertas|Urutan yang tepat...|Ide, sketsa, siapkan bahan, buat, rapikan|Rapikan, b
 bunga|Karya untuk memperindah ruangan disebut...|Kriya hias|Kriya fungsional|Limbah organik|Reduce|Tujuannya keindahan.
 |Rani ingin karya yang indah sekaligus berguna. Pilihannya...|Tempat pensil berhias|Tumpukan botol kotor|Gambar tanpa wadah|Kaleng bertepi tajam|Gabungan fungsi dan hiasan.
 |Bahan bekas ditemukan berbau dan berjamur. Tindakanmu...|Tidak memakainya dan cuci tangan|Menciumnya lagi|Langsung mengecat|Menyimpannya di kamar|Bahan berjamur tidak sehat.`];
-D.n?home():login();
+D.last=D.n||D.last;D.n='';save();login();
+addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
 </script></body></html>
